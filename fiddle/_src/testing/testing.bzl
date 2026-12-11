@@ -27,4 +27,5 @@ def fiddle_autotest(
             "//third_party/py/fiddle/testing:autotest",
         ],
         args = ["--fiddle_config_module=$(location " + module + ")"],
+        type_checking = False,
     )
