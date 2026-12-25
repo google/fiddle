@@ -304,6 +304,16 @@ class ConfigTest(parameterized.TestCase):
     fn_config[fdl.VARARGS] = 0
     self.assertSequenceEqual(fn_config[:], [1, 2, 3, 0, 8, 9])
 
+  @parameterized.parameters([
+      (slice(0, 0), ['x'], ('x', 'a', 'b', 'c')),
+      (slice(1, 1), ['x'], ('a', 'x', 'b', 'c')),
+      (slice(1, 2), ['x', 'y'], ('a', 'x', 'y', 'c')),
+  ])
+  def test_growing_varargs_slice_preserves_tail(self, key, values, expected):
+    fn_config = fdl.Config(fn_with_args_and_kwargs_only, 'a', 'b', 'c')
+    fn_config[key] = values
+    self.assertEqual(fdl.build(fn_config)['args'], expected)
+
   def test_varargs_index_handle_delete(self):
     fn_config = fdl.Config(fn_with_position_args, 1, 2, 3, 4, 5)
     del fn_config[fdl.VARARGS]
