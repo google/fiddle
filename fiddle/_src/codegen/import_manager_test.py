@@ -39,6 +39,10 @@ class ImportManagerTest(parameterized.TestCase):
     actual = import_manager.get_import_name(parsed)
     self.assertEqual(actual, expected)
 
+  def test_parse_import_rejects_two_statements(self):
+    with self.assertRaisesRegex(ValueError, "import a; import b"):
+      import_manager.parse_import("import a; import b")
+
   @parameterized.parameters(
       ("from qux import foo as name", "from qux import foo as new_name"),
       ("from qux.fandangle import foo as name",
