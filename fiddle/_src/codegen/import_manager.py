@@ -41,7 +41,7 @@ def parse_import(stmt: str) -> AnyImport:
   if not isinstance(parsed, cst.SimpleStatementLine):
     raise ValueError(f"Got unexpected type {parsed} from {stmt!r}")
   if len(parsed.body) != 1:
-    raise ValueError("Expected only one line in {stmt!r}")
+    raise ValueError(f"Expected only one line in {stmt!r}")
   result = parsed.body[0]
   if not isinstance(result, (cst.Import, cst.ImportFrom)):
     raise TypeError(
